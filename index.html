@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-a"></div>
+    <div class="cloud cloud-b"></div>
+    <div class="bridge"></div>
+    <div class="river"></div>
+  </div>
+
+  <header class="hero">
+    <nav class="top-nav">
+      <span class="logo">🌊 Summer Study Planner</span>
+      <span id="todayText" class="today-text"></span>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Seoul Hangang View Theme</p>
+      <h1>오늘도 한강 바람처럼 시원하게 공부하기</h1>
+      <p>
+        포모도로 타이머, 마크다운 학습 노트, 코드 노트, 이미지 갤러리를 한 곳에서 관리하는 개인 학습 플래너입니다.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card timer-card" aria-labelledby="timerTitle">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Focus Timer</p>
+          <h2 id="timerTitle">타이머 / 포모도로</h2>
+        </div>
+        <span id="timerModeBadge" class="mode-badge">집중 중</span>
+      </div>
+
+      <div id="timerDisplay" class="timer-display">25:00</div>
+
+      <div class="timer-controls">
+        <button id="startTimerBtn" class="btn primary">시작</button>
+        <button id="pauseTimerBtn" class="btn secondary">일시정지</button>
+        <button id="resetTimerBtn" class="btn ghost">초기화</button>
+        <button id="nextModeBtn" class="btn ghost">다음 모드</button>
+      </div>
+
+      <div class="timer-settings">
+        <label>
+          집중 시간(분)
+          <input id="focusInput" type="number" min="1" max="180" value="25" />
+        </label>
+        <label>
+          짧은 휴식(분)
+          <input id="shortBreakInput" type="number" min="1" max="60" value="5" />
+        </label>
+        <label>
+          긴 휴식(분)
+          <input id="longBreakInput" type="number" min="1" max="120" value="15" />
+        </label>
+        <label>
+          긴 휴식 주기
+          <input id="longBreakIntervalInput" type="number" min="2" max="12" value="4" />
+        </label>
+      </div>
+
+      <div class="timer-info">
+        <span>완료한 포모도로: <strong id="pomodoroCountText">0회</strong></span>
+        <span>현재 상태: <strong id="currentModeText">집중 중</strong></span>
+      </div>
+    </section>
+
+    <section class="card goal-card" aria-labelledby="goalTitle">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Daily Goal</p>
+          <h2 id="goalTitle">오늘의 학습 목표</h2>
+        </div>
+      </div>
+      <div class="goal-input-row">
+        <input id="goalInput" type="text" placeholder="예: JavaScript 이벤트 처리 복습하기" />
+        <button id="addGoalBtn" class="btn primary">추가</button>
+      </div>
+      <ul id="goalList" class="goal-list"></ul>
+    </section>
+
+    <section class="card note-card" aria-labelledby="markdownTitle">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Markdown Notes</p>
+          <h2 id="markdownTitle">학습 노트 / 마크다운</h2>
+        </div>
+        <button id="clearMarkdownFormBtn" class="btn ghost small">새 노트</button>
+      </div>
+
+      <input id="markdownTitleInput" class="full-input" type="text" placeholder="노트 제목" />
+      <div class="split-editor">
+        <div>
+          <label class="field-label" for="markdownInput">마크다운 입력</label>
+          <textarea id="markdownInput" placeholder="# 오늘의 학습 내용&#10;&#10;- 배운 점&#10;- 정리할 내용"></textarea>
+        </div>
+        <div>
+          <span class="field-label">미리보기</span>
+          <article id="markdownPreview" class="markdown-preview"></article>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="saveMarkdownBtn" class="btn primary">저장</button>
+        <button id="deleteMarkdownBtn" class="btn danger">삭제</button>
+      </div>
+      <div id="markdownList" class="item-list"></div>
+    </section>
+
+    <section class="card code-card" aria-labelledby="codeTitle">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Code Snippets</p>
+          <h2 id="codeTitle">코드 작성 노트</h2>
+        </div>
+        <button id="clearCodeFormBtn" class="btn ghost small">새 코드</button>
+      </div>
+
+      <div class="code-input-grid">
+        <input id="codeTitleInput" type="text" placeholder="코드 제목" />
+        <select id="codeLanguageInput">
+          <option value="HTML">HTML</option>
+          <option value="CSS">CSS</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+          <option value="기타">기타</option>
+        </select>
+      </div>
+
+      <textarea id="codeInput" class="code-textarea" spellcheck="false" placeholder="코드를 입력하세요."></textarea>
+
+      <div class="action-row">
+        <button id="saveCodeBtn" class="btn primary">저장</button>
+        <button id="copyCurrentCodeBtn" class="btn secondary">현재 코드 복사</button>
+        <button id="deleteCodeBtn" class="btn danger">삭제</button>
+      </div>
+      <div id="codeList" class="item-list"></div>
+    </section>
+
+    <section class="card gallery-card" aria-labelledby="galleryTitle">
+      <div class="section-title-row">
+        <div>
+          <p class="section-kicker">Image Gallery</p>
+          <h2 id="galleryTitle">이미지 첨부 갤러리</h2>
+        </div>
+      </div>
+
+      <div class="gallery-input-grid">
+        <input id="imageInput" type="file" accept="image/*" />
+        <input id="imageDescriptionInput" type="text" placeholder="이미지 설명: 예) 필기 사진, 강의 캡처" />
+        <button id="addImageBtn" class="btn primary">갤러리에 추가</button>
+      </div>
+
+      <div id="imagePreviewBox" class="image-preview-box hidden">
+        <img id="imagePreview" alt="선택한 이미지 미리보기" />
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made for a sunny study routine near the Hangang River ☀️</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
